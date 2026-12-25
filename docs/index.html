@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fdf6df">
+<meta property="og:image" content="https://ark2000.github.io/pawyarn/cover.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='19' cy='20' r='16' fill='%23ec76b6'/%3E%3Cpath d='M6 13q13-3 25 17M4 21q11-2 20 14M12 6q14 3 22 18M8 29Q12 12 28 7M15 35q2-17 19-19' fill='none' stroke='%23fff' stroke-opacity='.75' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M30 32q4 5 9 2' fill='none' stroke='%23ec76b6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="description" content="Roll a ball of yarn through every square, in order, and knit a blanket for a cat. No timer, no way to lose.">
+<meta property="og:title" content="Pawyarn · 猫猫绕线">
+<title>Pawyarn · 猫猫绕线</title>
+<link rel="preload" as="image" href="../pawkit/quilt.webp">
+<link rel="stylesheet" href="../pawkit/cloth.css">
+<link rel="stylesheet" href="style.css?v=1">
+<script defer src="play.js?v=1"></script>
+</head>
+<body>
+<header><strong><i class="paw"></i><span>Pawyarn<small id="theme"></small></span></strong>
+<button id="mixer" popovertarget="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></button>
+<div id="volume" popover>
+<div><button id="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l12-3v12M9 10l12-3"/><g fill="currentColor"><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></g><path class="slash" d="M3 3l18 18"/></svg></button><label><span id="bgmLabel"></span><output for="bgm"></output><input type="range" min="0" max="100" id="bgm" aria-labelledby="bgmLabel"></label></div>
+<div><button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path id="silent" d="m16 9 6 6m-6 0 6-6"/></svg></button><label><span id="sfxLabel"></span><output for="sfx"></output><input type="range" min="0" max="100" id="sfx" aria-labelledby="sfxLabel"></label></div>
+<div><button id="motion" aria-labelledby="motionLabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20c1-9 4-9 5-1 1-13 6-13 7-1"/><circle cx="18" cy="7" r="3.5"/><path class="slash" d="M3 3l18 18"/></svg></button><span id="motionLabel"></span></div>
+</div>
+<button id="lang"></button><button id="help" aria-label="Help">?</button></header>
+<div class="meadow" aria-hidden="true"><div id="garden"></div></div>
+<main>
+<section>
+<div class="status">
+<button id="levels"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="8" height="8" rx="2"/><rect x="14" y="2" width="8" height="8" rx="2"/><rect x="2" y="14" width="8" height="8" rx="2"/><rect x="14" y="14" width="8" height="8" rx="2"/></svg><span id="level"></span></button>
+<b class="meter"><i class="ball"></i><span id="score"></span></b>
+</div>
+<div class="shell"><div id="board" tabindex="0" role="application" aria-label="Pawyarn"></div></div>
+<div class="below">
+<div class="play">
+<div id="note" role="status"></div>
+<nav>
+<button id="undo"><svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h11q7 0 6 6t-7 5"/></svg><span></span></button>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a9 9 0 1 1 1 7"/></svg><span></span></button>
+<button id="hint"><svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4M12 17v-5"/></svg><span></span></button>
+</nav>
+</div>
+<div id="card"></div>
+</div>
+</section>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<dialog><button id="close" aria-label="Close">×</button><h2></h2><article></article></dialog>
+</body></html>

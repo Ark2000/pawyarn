@@ -1,0 +1,101 @@
+/* What only this game needs. Landscape and cloth come from ../pawkit/cloth.css. */
+:root{--thread:var(--logo);--size:min(89vw,63svh,590px)}
+[data-size="11"]{--thread:#7c63cf}
+/* Petals drift over the board but behind anything that has to be read. */
+header,.status,.below{position:relative;z-index:6}
+
+#theme{display:block;font-size:11px;letter-spacing:.02em;margin-top:4px}
+
+#help{font-size:21px}
+
+/* Table */
+main{flex:1;display:grid;place-items:center;padding:6px 0 28px}
+section{width:var(--size)}
+.status{justify-content:space-between;margin-bottom:18px;font-size:clamp(15px,2.5svh,21px)}
+#levels{--k:.84;font-size:.88em;padding:9px 16px}
+#level,#score{white-space:nowrap}
+@media(max-width:430px){.status{gap:5px;font-size:min(2.5svh,4vw)}#levels{padding-inline:11px}}
+#levels svg{width:1em;fill:currentColor;stroke:none}
+.status b{will-change:transform;font-weight:900;gap:6px;padding:2px 13px 2px 8px;min-height:2em}
+/* A cord in the color of the theme runs around the padded frame. */
+.shell{--tone:var(--accent);position:relative;margin-inline:-7px;padding:calc(7px + clamp(12px,1.5vw,16px));border-radius:30px;border-image:url(../pawkit/ui/cord.webp) 128 fill/32px stretch;box-shadow:0 3px color-mix(in srgb,var(--tone),#5b3218 46%),0 6px 6px #3b201040,0 16px 26px #3b20103d}
+.shell:before{--tone:#fdf5e4;content:"";position:absolute;inset:7px;border-radius:25px;border-image:url(../pawkit/ui/panel.webp) 120 fill/29px stretch;box-shadow:0 0 3px #5b321880}
+#board{position:relative;aspect-ratio:1;touch-action:none;cursor:pointer;outline-offset:5px;background:#956957;border-radius:3%;box-shadow:0 0 0 1.5px #7b5442,0 0 5px 2px #5b321866,0 2px #fff}
+.below{display:grid}
+.below>*{grid-area:1/1;min-width:0;transition:opacity .4s,transform .55s cubic-bezier(.3,1.5,.5,1),visibility .4s}
+#note{will-change:transform,opacity;font-size:clamp(12px,3.55vw,15px);min-height:2.9em;display:grid;align-content:center;justify-self:center;max-width:calc(100% + 20px);margin:15px -10px 11px;padding:4px 18px;text-align:center;color:#694935;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+nav{justify-content:center;gap:clamp(9px,2vw,18px)}
+nav button{flex:1;max-width:140px;padding:13px 4px;font-size:clamp(14px,3.6vw,17px)}
+#card{align-self:center;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;margin-top:20px;padding:17px 18px 17px 24px;opacity:0;visibility:hidden;transform:translateY(22px) scale(.95)}
+#card h2{margin:0;font-size:clamp(17px,4.7vw,21px)}
+#card p{margin:0;grid-row:2;font-size:clamp(12px,3.3vw,14px);color:#7a553c}
+#card .go{grid-area:1/2/3;width:auto;margin:0;padding:14px 20px}
+.over .play{opacity:0;visibility:hidden;transform:translateY(-10px)}
+.over #card{opacity:1;visibility:visible;transform:none}
+#note:empty{visibility:hidden}
+[data-size="11"] strong{color:#fff9dc}
+[data-size="11"] strong span{text-shadow:0 1px 3px #362452,0 0 8px #362452}
+
+/* The ball in the meter unwinds as the blanket grows. */
+.ball{width:1.5em;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--logo) calc(var(--fill,0)*100%),#e5d3b3 0);box-shadow:inset 0 0 0 .2em #fffdf4,0 1px 2px #3b201066}
+#board canvas{position:absolute;pointer-events:none}
+#board{border-radius:3%}
+.hand{position:absolute;left:var(--x0);top:var(--y0);width:calc(150%/var(--n));aspect-ratio:1;background:url(../pawkit/ui/hand.webp) center/contain;filter:drop-shadow(0 5px 4px #3b201073);translate:-50% -17%;transform-origin:50% 60%;pointer-events:none}
+.hand[hidden]{display:none}
+/* Hints */
+#note.coaching{--tone:#ffeeb4;color:#523519;font-size:clamp(13px,3.55vw,15px)}
+
+.hand.slide{animation:slide 2.3s ease-in-out infinite}
+@keyframes slide{0%{left:var(--x0);top:var(--y0);transform:translateY(16%);opacity:0}14%{opacity:1}22%{left:var(--x0);top:var(--y0);transform:scale(.9)}72%{left:var(--x1);top:var(--y1);transform:scale(.9);opacity:1}86%,to{left:var(--x1);top:var(--y1);transform:translateY(16%);opacity:0}}
+
+/* Lists and help */
+.spots{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(3px,1.4vw,9px);margin:2px 0 8px}
+.spots button{--k:.7;padding:4px;min-width:0;opacity:.75}
+.spots button[aria-pressed=true]{--tone:var(--accent);--seam:#fffdf4d9;opacity:1}
+.spots .done{--tone:#c9e3ab}
+.spots i{width:min(100%,38px);aspect-ratio:1;background:url(../pawkit/tiles/gallery.webp) calc(var(--kx)*10%) calc(var(--ky)*25%)/1100% 500%}
+article h3 small{white-space:nowrap}
+.list{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px;margin-bottom:8px}
+.list button{--k:.78;--tone:#f8ebd0;position:relative;padding:0;aspect-ratio:1;min-width:0;color:#8a6a50;font-size:19px}
+.list canvas{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:8px}
+.list span{position:relative;z-index:2}
+.list .begun{--tone:var(--accent);--seam:#fffdf4d9;color:var(--ink)}
+.list .done span{color:#fffdf4;-webkit-text-stroke:5px #5b3a25;paint-order:stroke fill;text-shadow:none}
+article{line-height:1.6;font-weight:500}
+article button{font-weight:700}
+article h3{display:flex;justify-content:space-between;font-size:15px;margin:20px 0 9px}
+article small{font-weight:600;color:#96745a;font-variant-numeric:tabular-nums}
+.current{outline:3px solid #ff9621;outline-offset:1px;scroll-margin:70px 0 30px}
+
+@media(max-width:385px){
+  header{gap:5px;padding-inline:9px}
+  header>button{--h:36px}
+  #lang{padding:0 9px}
+  strong{font-size:19px;gap:4px}
+  #theme{font-size:10px;letter-spacing:0}
+}
+@media(max-height:800px){:root{--size:min(89vw,57svh,590px)}}
+@media(max-height:740px){header{padding-block:9px}.status{margin-bottom:12px}main{padding-bottom:14px}nav button{padding:8px 2px}#card{margin-top:12px}#volume{top:62px}}
+@media(max-height:540px) and (orientation:landscape){
+  :root{--size:min(55vw,85svh)}
+  header{position:absolute;width:35%;flex-wrap:wrap;top:8px;left:0;gap:4px;padding:2px 0 0 2vw}
+  header>button{--h:33px;font-size:14px}
+  #lang{padding:0 9px}
+  strong{width:100%;font-size:18px}
+  #theme{margin:0}
+  main{display:block;padding:6svh 0 0 38vw}
+  section{position:relative}
+  .below,.play{position:static}
+  .status,#note,nav,#card{position:absolute;z-index:6;right:calc(100% + 3vw);width:32vw;max-width:none;margin:0}
+  .status{top:32%;font-size:14px;flex-wrap:wrap;justify-content:center}
+  #note{top:56%}
+  nav{top:86%;gap:7px}
+  nav button{padding:7px 0}
+  nav span{display:none}
+  .over .play{transform:none}
+  #card{top:57%;grid-template-columns:1fr;text-align:center;padding:9px}
+  #card p{grid-row:auto}
+  #card .go{grid-area:auto;padding:7px;margin-top:5px}
+  #note.coaching{top:51%;font-size:12px;max-height:28svh;overflow:auto}
+  #volume{inset:88px auto auto 10px}
+}

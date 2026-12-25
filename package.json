@@ -1,0 +1,16 @@
+{
+  "name": "pawyarn",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "design": "node design.js",
+    "test": "node trail.test.js",
+    "build": "esbuild game.js --bundle --minify --loader:.wav=binary --outfile=docs/play.js",
+    "serve": "python ../pawkit/serve.py"
+  },
+  "dependencies": {
+    "esbuild": "^0.25.10",
+    "pawkit": "file:../pawkit"
+  }
+}
